@@ -1,0 +1,17 @@
+arquivo,peso_kg,repeticao,t_pico_s,corrente_pico_A,n_amostras,duracao_janela_s
+220kgPedraMolhada.csv,220,1,1.143,5.0,13,0.896
+220kgPedraMolhada(2).csv,220,2,1.173,6.0,13,0.882
+240kgPedraMolhada.csv,240,1,1.247,6.1,13,0.881
+240kgPedraMolhada(2).csv,240,2,1.171,6.2,13,0.885
+260kgPedraMolhada.csv,260,1,1.173,6.1,13,0.907
+260kgPedraMolhada(2).csv,260,2,1.261,6.2,13,0.89
+280kgPedraMolhada.csv,280,1,1.249,6.1,13,0.881
+280kgPedraMolhada(2).csv,280,2,1.243,6.1,13,0.88
+320kgPedraMolhada.csv,320,1,1.246,6.1,13,0.876
+320kgPedraMolhada(2).csv,320,2,1.247,6.1,13,0.885
+340kgPedraMolhada.csv,340,1,1.251,6.1,13,0.886
+340kgPedraMolhada(2).csv,340,2,1.25,6.1,13,0.881
+360kgPedraMolhada.csv,360,1,1.17,6.2,13,0.882
+360kgPedraMolhada(2).csv,360,2,1.179,6.0,13,0.884
+380kgPedraMolhada.csv,380,1,1.104,6.0,13,0.883
+380kgPedraMolhada(2).csv,380,2,1.172,6.0,13,0.878
