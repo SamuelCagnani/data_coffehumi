@@ -228,6 +228,47 @@ def localizar_pico(
     return float(ensaio.tempo_s[int(np.argmax(suavizada))])
 
 
+def localizar_pico_inicial(
+    ensaio: Ensaio,
+    janela_suavizacao_s: float = JANELA_SUAVIZACAO_PICO_S,
+    t_min_s: float = 0.5,
+    t_max_s: float = 5.0,
+    corrente_min_a: float = 4.0,
+) -> float:
+    passo_mediano = float(np.median(np.diff(ensaio.tempo_s)))
+    n_amostras = max(1, int(round(janela_suavizacao_s / passo_mediano)))
+    if n_amostras <= 1:
+        suavizada = ensaio.corrente
+    else:
+        suavizada = (
+            pd.Series(ensaio.corrente)
+            .rolling(window=n_amostras, center=True, min_periods=1)
+            .mean()
+            .to_numpy()
+        )
+
+    primeiro = max(int(np.searchsorted(ensaio.tempo_s, t_min_s)), 1)
+    ultimo = min(
+        int(np.searchsorted(ensaio.tempo_s, t_max_s, side="right")),
+        suavizada.size - 1,
+    )
+    if ultimo <= primeiro:
+        raise ValueError(
+            f"Faixa de busca do pico inicial invalida para '{ensaio.nome}'."
+        )
+
+    for indice in range(primeiro, ultimo):
+        if (
+            suavizada[indice] >= suavizada[indice - 1]
+            and suavizada[indice] > suavizada[indice + 1]
+            and suavizada[indice] >= corrente_min_a
+        ):
+            return float(ensaio.tempo_s[indice])
+
+    indice_maximo = primeiro + int(np.argmax(suavizada[primeiro:ultimo]))
+    return float(ensaio.tempo_s[indice_maximo])
+
+
 def extrair_segmento(
     ensaio: Ensaio,
     centro_s: float,

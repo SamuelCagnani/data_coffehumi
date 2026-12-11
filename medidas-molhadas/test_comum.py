@@ -165,6 +165,50 @@ class TestJanelasEDeslocamento(unittest.TestCase):
         self.assertGreater(resultado["correlacao"], 0.99)
 
 
+class TestPicoInicial(unittest.TestCase):
+    def test_localiza_pico_inicial_antes_do_pico_global(self):
+        tempo = np.arange(0.0, 60.0 + 1e-9, comum.PASSO_GRADE_S)
+        corrente = (
+            5.0
+            + 2.0 * np.exp(-((tempo - 1.25) ** 2) / 0.02)
+            + 3.0 * np.exp(-((tempo - 20.0) ** 2) / 8.0)
+        )
+        ensaio = comum.Ensaio(
+            Path("220kgTeste.csv"), "220kgTeste.csv", 220, tempo, corrente
+        )
+
+        t_pico = comum.localizar_pico_inicial(ensaio)
+
+        self.assertAlmostEqual(t_pico, 1.25, delta=0.1)
+
+    def test_localiza_pico_inicial_ignora_evento_antes_da_partida(self):
+        tempo = np.arange(0.0, 60.0 + 1e-9, comum.PASSO_GRADE_S)
+        corrente = (
+            5.0
+            + 10.0 * np.exp(-((tempo - 0.2) ** 2) / 0.01)
+            + 2.0 * np.exp(-((tempo - 1.25) ** 2) / 0.02)
+            + 3.0 * np.exp(-((tempo - 20.0) ** 2) / 8.0)
+        )
+        ensaio = comum.Ensaio(
+            Path("220kgTeste.csv"), "220kgTeste.csv", 220, tempo, corrente
+        )
+
+        t_pico = comum.localizar_pico_inicial(ensaio)
+
+        self.assertAlmostEqual(t_pico, 1.25, delta=0.1)
+
+    def test_localiza_pico_inicial_usa_maximo_da_faixa_sem_maximo_local(self):
+        tempo = np.arange(0.0, 60.0 + 1e-9, comum.PASSO_GRADE_S)
+        corrente = 1.0 + 0.1 * tempo
+        ensaio = comum.Ensaio(
+            Path("220kgTeste.csv"), "220kgTeste.csv", 220, tempo, corrente
+        )
+
+        t_pico = comum.localizar_pico_inicial(ensaio)
+
+        self.assertAlmostEqual(t_pico, 5.0, delta=0.1)
+
+
 class TestSimilaridadeInicial(unittest.TestCase):
     def test_series_iguais_tem_correlacao_um_e_diferentes_menor(self):
         a = criar_ensaio("100kgA.csv", deslocamento_s=0.0, pico_s=20.0)

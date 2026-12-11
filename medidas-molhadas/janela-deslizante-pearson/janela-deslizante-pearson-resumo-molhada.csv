@@ -1,0 +1,5 @@
+arquivo_a,arquivo_b,janela_s,passo_s,n_janelas,correlacao_media,correlacao_mediana,correlacao_desvio,correlacao_min,correlacao_min_inicio_s,correlacao_max,correlacao_max_inicio_s
+360kgPedraMolhada.csv,360kgPedraMolhada(2).csv,3.000000,0.250000,236,0.186265,0.069388,0.397557,-0.610403,34.000000,0.998153,0.000000
+360kgPedraMolhada.csv,360kgPedraMolhada(2).csv,5.000000,0.250000,228,0.300525,0.255106,0.379098,-0.442584,32.000000,0.997353,0.000000
+360kgPedraMolhada.csv,360kgPedraMolhada(2).csv,7.000000,0.250000,220,0.382210,0.412421,0.366583,-0.345670,30.000000,0.996413,0.000000
+360kgPedraMolhada.csv,360kgPedraMolhada(2).csv,10.000000,0.250000,208,0.482387,0.625876,0.328615,-0.251333,27.000000,0.990755,0.000000

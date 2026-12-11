@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório - Similaridade das séries de corrente</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 18mm 18mm 18mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #222222;
+    margin: 0;
+  }
+
+  .cabecalho {
+    border-bottom: 3px solid #0f4c5c;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+
+  .cabecalho .tipo {
+    font-size: 8.5pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #5f6b70;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 20pt;
+    line-height: 1.2;
+    color: #0f4c5c;
+    margin: 0 0 8px 0;
+  }
+
+  .subtitulo {
+    font-size: 11pt;
+    color: #4a555a;
+    margin: 0 0 10px 0;
+  }
+
+  .meta {
+    font-size: 9pt;
+    color: #6a7478;
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 14pt;
+    color: #0f4c5c;
+    margin: 24px 0 8px 0;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #cfdadd;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 11.5pt;
+    color: #2d4a52;
+    margin: 18px 0 6px 0;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+    orphans: 2;
+    widows: 2;
+  }
+
+  ul, ol {
+    margin: 6px 0 12px 0;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 5px;
+  }
+
+  .resumo {
+    background: #f1f6f7;
+    border-left: 4px solid #0f4c5c;
+    padding: 12px 15px;
+    margin: 18px 0 8px 0;
+    font-size: 10pt;
+  }
+
+  .resumo strong {
+    color: #0f4c5c;
+  }
+
+  figure {
+    margin: 16px 0 22px 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+
+  figure img {
+    width: 13.5cm;
+    height: auto;
+    border: 1px solid #d8e0e2;
+  }
+
+  figcaption {
+    font-size: 8.8pt;
+    color: #5f6b70;
+    margin-top: 6px;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  figcaption strong {
+    color: #2d4a52;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 9.5pt;
+    table-layout: fixed;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background: #e8f0f2;
+    color: #0f4c5c;
+    text-align: left;
+    padding: 6px 8px;
+    border: 1px solid #cfdadd;
+  }
+
+  td {
+    padding: 5px 8px;
+    border: 1px solid #dde4e6;
+  }
+
+  tr:nth-child(even) td {
+    background: #fafcfc;
+  }
+
+  .quebra {
+    page-break-before: always;
+  }
+
+  .manter {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .destaque {
+    background: #fbf8ef;
+    border-left: 4px solid #c4a35a;
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 9.8pt;
+  }
+
+  .nota {
+    font-size: 9pt;
+    color: #5f6b70;
+  }
+
+  .rodape {
+    margin-top: 26px;
+    padding-top: 8px;
+    border-top: 1px solid #cfdadd;
+    font-size: 8.5pt;
+    color: #7a8488;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="cabecalho">
+  <div class="tipo">Relatório de análise experimental</div>
+  <h1>Similaridade das séries de corrente em ensaios de pedra molhada</h1>
+  <p class="subtitulo">Análise dos primeiros 5 s, de segmentos deslizantes de 5 s e do alinhamento pelo pico</p>
+  <p class="meta">Dados: 16 ensaios &middot; 8 pesos &middot; 2 repetições por peso &nbsp;|&nbsp; 31 de outubro de 2026</p>
+</div>
+
+<div class="resumo">
+  <strong>Resumo.</strong> Este relatório descreve a comparação das séries temporais de corrente dos ensaios de pedra molhada. Foram analisados três aspectos: a similaridade dos primeiros 5 s, a similaridade entre todos os segmentos de 5 s e o alinhamento do segmento do pico de cada ensaio sobre as demais séries. De modo geral, os ensaios apresentaram comportamento bastante repetível. A principal diferença apareceu no ensaio de 220 kg #1, que teve uma partida mais lenta e menor similaridade com os demais.
+</div>
+
+<h2>1. Objetivo</h2>
+
+<p>O trabalho teve três objetivos principais:</p>
+
+<ol>
+  <li>Verificar se a parte inicial dos ensaios apresenta o mesmo comportamento.</li>
+  <li>Medir a similaridade entre todos os segmentos de 5 segundos das diferentes séries.</li>
+  <li>Encontrar o melhor alinhamento do segmento do pico de cada série sobre as demais, estimando o atraso (lag) correspondente.</li>
+</ol>
+
+<h2>2. Método</h2>
+
+<p>Os arquivos originais trazem a coluna <strong>Tempo</strong> no formato hora:minuto:segundo e a coluna <strong>Corrente</strong> em ampères. Primeiro, o tempo foi convertido para tempo decorrido, tomando a primeira amostra de cada ensaio como zero. Depois, todas as séries foram interpoladas em uma grade comum de <strong>0,05 s</strong>, porque os arquivos têm durações e taxas de amostragem ligeiramente diferentes.</p>
+
+<p>A medida de similaridade adotada foi a <strong>correlação de Pearson</strong>, que varia de &minus;1 a +1. Valores próximos de +1 indicam curvas com o mesmo formato; valores próximos de 0 indicam ausência de relação linear; e valores próximos de &minus;1 indicam comportamento invertido. Na prática, cada janela é normalizada (média zero e desvio padrão um) antes da comparação, então a correlação compara a forma da curva e não o nível absoluto de corrente.</p>
+
+<p>A implementação foi feita em Python, com <strong>numpy</strong>, <strong>pandas</strong> e <strong>matplotlib</strong>. As janelas foram extraídas por interpolação e a comparação entre todas as janelas de duas séries foi feita por multiplicação de matrizes, o que é bem mais rápido do que percorrer todos os pares com dois laços <em>for</em>.</p>
+
+<h2>3. Tarefa 1 &mdash; Similaridade dos primeiros 5 s</h2>
+
+<p>Foram recortados os primeiros <strong>5 s</strong> de cada um dos 16 ensaios e cada início foi comparado com todos os outros. Isso gera uma matriz <strong>16 &times; 16</strong>. A diagonal principal vale 1,00 porque corresponde à comparação de cada ensaio consigo mesmo.</p>
+
+<figure>
+  <img src="similaridade-inicial-molhada.png" alt="Heatmap da similaridade dos primeiros 5 s">
+  <figcaption><strong>Figura 1.</strong> Heatmap da similaridade dos primeiros 5 s. Cada linha e cada coluna representa um ensaio; a cor indica a correlação de Pearson entre os respectivos trechos iniciais.</figcaption>
+</figure>
+
+<h3>Resultados</h3>
+
+<table>
+  <colgroup><col style="width:58%"><col style="width:42%"></colgroup>
+  <tr><th>Métrica</th><th>Valor</th></tr>
+  <tr><td>Pares comparados</td><td>120</td></tr>
+  <tr><td>Correlação média</td><td>0,9915</td></tr>
+  <tr><td>Correlação mediana</td><td>0,9949</td></tr>
+  <tr><td>Menor correlação</td><td>0,9558 (<em>220kgPedraMolhada.csv</em> &times; <em>340kgPedraMolhada(2).csv</em>)</td></tr>
+  <tr><td>Maior correlação</td><td>0,9985 (<em>240kgPedraMolhada.csv</em> &times; <em>280kgPedraMolhada(2).csv</em>)</td></tr>
+</table>
+
+<h3>Observações</h3>
+
+<p>Praticamente todos os inícios são muito parecidos, com correlações acima de 0,99. A exceção mais clara é o ensaio <strong>220kgPedraMolhada.csv</strong>. A similaridade média dele com os outros é <strong>0,9665</strong>, enquanto o segundo mais atípico apresenta média <strong>0,9910</strong>.</p>
+
+<p>Essa diferença aparece já nos primeiros instantes. No 220 kg #1, a corrente em 1 s é cerca de <strong>4,8 A</strong>, enquanto nos demais ensaios fica perto de <strong>5,5 A</strong>. Ele também demora um pouco mais para atingir 4,5 A: <strong>0,91 s</strong> contra cerca de <strong>0,80 s</strong> nos outros ensaios. Na prática, a partida dele é um pouco mais lenta.</p>
+
+<div class="destaque">
+  <strong>Conclusão da tarefa:</strong> o início dos ensaios é bem repetível. A diferença mais relevante está no ensaio de 220 kg #1.
+</div>
+
+<h2>4. Tarefa 2 &mdash; Similaridade entre todos os segmentos de 5 s</h2>
+
+<p>Nesta etapa, cada série foi dividida em janelas de <strong>5 s</strong>, deslocadas de <strong>0,25 s</strong> em 0,25 s. Em séries de aproximadamente 60 s, isso gera cerca de <strong>221 janelas por ensaio</strong>. Depois, todas as janelas de uma série foram comparadas com todas as janelas de outra, guardando a melhor correlação encontrada.</p>
+
+<p>No total, foram <strong>120 pares</strong> de séries e aproximadamente <strong>6,59 milhões de comparações</strong> de janelas.</p>
+
+<figure>
+  <img src="similaridade-segmentos-resumo-molhada.png" alt="Heatmap da melhor similaridade entre segmentos de 5 s">
+  <figcaption><strong>Figura 2.</strong> Melhor correlação entre segmentos de 5 s para cada par de ensaios. A diagonal foi fixada em 1,00 apenas como referência visual.</figcaption>
+</figure>
+
+<h3>Resultados</h3>
+
+<table>
+  <colgroup><col style="width:58%"><col style="width:42%"></colgroup>
+  <tr><th>Métrica</th><th>Valor</th></tr>
+  <tr><td>Correlação média da melhor correspondência</td><td>0,9938</td></tr>
+  <tr><td>Menor correlação</td><td>0,9729 (<em>220kgPedraMolhada.csv</em> &times; <em>240kgPedraMolhada.csv</em>, lag &minus;7,25 s)</td></tr>
+  <tr><td>Maior correlação</td><td>0,9985 (<em>240kgPedraMolhada.csv</em> &times; <em>280kgPedraMolhada(2).csv</em>, lag 0 s)</td></tr>
+  <tr><td>Pares com melhor alinhamento em lag zero</td><td>103 de 120</td></tr>
+  <tr><td>Pares com lag dentro de &plusmn;1 s</td><td>104 de 120</td></tr>
+  <tr><td>Pares com lag dentro de &plusmn;5 s</td><td>112 de 120</td></tr>
+</table>
+
+<p class="manter">O lag foi definido como <strong>início da janela da série B &minus; início da janela da série A</strong>. Portanto, lag positivo indica que a janela correspondente da segunda série começa depois da primeira; lag negativo indica que começa antes.</p>
+
+<h3>Observações</h3>
+
+<p>As séries são muito parecidas em forma. A maior parte dos melhores alinhamentos acontece sem atraso. As menores correlações aparecem quase sempre nos pares que envolvem o <em>220kgPedraMolhada.csv</em>, o que é coerente com o resultado da tarefa 1.</p>
+
+<div class="destaque">
+  <strong>Conclusão da tarefa:</strong> o comportamento dinâmico é altamente repetível. As diferenças são sutis e se concentram no ensaio de 220 kg #1.
+</div>
+
+<h2>5. Tarefa 3 &mdash; Alinhamento pelo pico</h2>
+
+<p>Para cada ensaio, a corrente foi suavizada com uma média móvel de <strong>0,5 s</strong> para localizar o pico de forma mais estável. Em seguida, foram recortados <strong>5 s centrados no pico</strong> e esse segmento foi deslizado sobre a série completa de outra série, de 0,25 s em 0,25 s. O procedimento foi feito nos dois sentidos de cada par, totalizando <strong>240 alinhamentos</strong>.</p>
+
+<p>As Figuras 3 e 4 são <strong>assimétricas</strong>: a linha indica a série de onde o pico foi recortado e a coluna indica a série onde ele foi procurado. Por exemplo, linha <em>360 #2</em> e coluna <em>360 #1</em> significa: peguei o pico do 360 #2 e procurei o melhor encaixe no 360 #1.</p>
+
+<figure>
+  <img src="sincronizacao-pico-lag-molhada.png" alt="Heatmap dos lags do alinhamento pelo pico">
+  <figcaption><strong>Figura 3.</strong> Lag do melhor alinhamento do segmento do pico. A linha indica a série de origem do segmento; a coluna indica a série onde ele foi procurado.</figcaption>
+</figure>
+
+<figure>
+  <img src="sincronizacao-pico-correlacao-molhada.png" alt="Heatmap das correlações máximas do alinhamento pelo pico">
+  <figcaption><strong>Figura 4.</strong> Correlação máxima obtida em cada alinhamento do segmento do pico. O lag deve ser interpretado junto com esta correlação.</figcaption>
+</figure>
+
+<h3>Resultados</h3>
+
+<table>
+  <colgroup><col style="width:58%"><col style="width:42%"></colgroup>
+  <tr><th>Métrica</th><th>Valor</th></tr>
+  <tr><td>Alinhamentos calculados</td><td>240</td></tr>
+  <tr><td>Correlação média</td><td>0,773</td></tr>
+  <tr><td>Correlação mínima</td><td>0,456</td></tr>
+  <tr><td>Correlação máxima</td><td>0,940</td></tr>
+  <tr><td>Lag mínimo</td><td>&minus;12,97 s</td></tr>
+  <tr><td>Lag máximo</td><td>+38,23 s</td></tr>
+  <tr><td>Dentro de &plusmn;1 s</td><td>46 de 240</td></tr>
+  <tr><td>Dentro de &plusmn;2 s</td><td>91 de 240</td></tr>
+  <tr><td>Dentro de &plusmn;5 s</td><td>167 de 240</td></tr>
+  <tr><td>Lag absoluto maior que 10 s</td><td>31 de 240</td></tr>
+</table>
+
+<p><strong>Melhores casos:</strong></p>
+
+<ul>
+  <li><em>360kgPedraMolhada(2).csv</em> &rarr; <em>360kgPedraMolhada.csv</em>: lag <strong>+1,07 s</strong>, correlação <strong>0,940</strong>.</li>
+  <li><em>340kgPedraMolhada.csv</em> &rarr; <em>280kgPedraMolhada(2).csv</em>: lag <strong>+1,12 s</strong>, correlação <strong>0,934</strong>.</li>
+  <li><em>340kgPedraMolhada.csv</em> &rarr; <em>360kgPedraMolhada.csv</em>: lag <strong>+2,12 s</strong>, correlação <strong>0,931</strong>.</li>
+</ul>
+
+<figure>
+  <img src="sincronizacao-pico-exemplo-molhada.png" alt="Exemplo de alinhamento antes e depois">
+  <figcaption><strong>Figura 5.</strong> Exemplo de alinhamento antes e depois usando o par <em>360kgPedraMolhada(2)</em> &rarr; <em>360kgPedraMolhada</em>, com lag de +1,07 s e correlação de 0,940.</figcaption>
+</figure>
+
+<h3>Observações</h3>
+
+<p>A tarefa 3 é mais sensível que a tarefa 2 porque compara apenas a região do pico. Quando o pico é largo ou pouco distintivo, o algoritmo pode encontrar outra região com correlação ligeiramente maior.</p>
+
+<p>Um exemplo disso é <em>380kgPedraMolhada(2).csv</em> &rarr; <em>380kgPedraMolhada.csv</em>, que apresentou lag de <strong>+10,73 s</strong>, mas correlação de apenas <strong>0,488</strong>. Isso provavelmente não é um atraso físico real; é um caso em que o segmento do pico não é único o suficiente. Por esse motivo, o lag precisa ser lido junto com a correlação. Lag grande com correlação baixa é um resultado pouco confiável.</p>
+
+<div class="destaque">
+  <strong>Conclusão da tarefa:</strong> os melhores alinhamentos têm correlação em torno de 0,93&ndash;0,94 e lag próximo de 1&ndash;2 s. Alguns casos isolados têm correlação baixa e devem ser interpretados com cautela.
+</div>
+
+<h2>6. Discussão e limitações</h2>
+
+<ol>
+  <li><strong>Alta repetibilidade:</strong> as correlações altas mostram que os ensaios compartilham o mesmo comportamento físico básico, principalmente na partida e na região do pico.</li>
+  <li><strong>Diferenças sutis:</strong> como a similaridade é muito alta, o valor absoluto da correlação é menos informativo que o ranking dos pares e a identificação dos casos atípicos.</li>
+  <li><strong>Ensaio de 220 kg #1:</strong> é o caso que mais se afasta do padrão nas tarefas 1 e 2, com uma subida inicial mais lenta e menores similaridades com os demais.</li>
+  <li><strong>Tarefa 3:</strong> tem maior dispersão porque compara apenas a região do pico. Resultados com correlação baixa não devem ser tratados como atraso físico real.</li>
+  <li><strong>Natureza da análise:</strong> o estudo é descritivo. Não foi aplicado teste estatístico de significância; o foco foi comparar formas de curva e localizar padrões e discrepâncias.</li>
+</ol>
+
+<h2>7. Conclusão</h2>
+
+<p>As séries de corrente dos ensaios de pedra molhada são <strong>muito parecidas</strong>, tanto no início quanto ao longo dos segmentos de 5 s. O método permitiu localizar diferenças que não seriam óbvias apenas olhando os gráficos das curvas.</p>
+
+<p>O desvio mais consistente é o ensaio <em>220kgPedraMolhada.csv</em>, que tem partida mais lenta e menor similaridade com os outros. Na análise do pico, os melhores alinhamentos ficam em torno de 0,93&ndash;0,94 de correlação, com lags de 1&ndash;2 s. Casos como o <em>380 kg #2</em> mostram que o recorte local do pico pode gerar alinhamentos espúrios quando a forma não é suficientemente distintiva.</p>
+
+<p>Como próximos passos, seria interessante:</p>
+
+<ul>
+  <li>repetir a análise com janelas de 3 s e 7 s e passo de 0,10 s;</li>
+  <li>restringir a busca do pico a uma faixa fisicamente plausível;</li>
+  <li>analisar os resíduos em relação à curva média, para realçar diferenças que a correlação alta esconde;</li>
+  <li>comparar os resultados com os dados da pasta <em>medidas-secas</em>.</li>
+</ul>
+
+<h2>8. Figuras anexadas</h2>
+
+<table>
+  <colgroup><col style="width:8%"><col style="width:38%"><col style="width:54%"></colgroup>
+  <tr><th>Figura</th><th>Arquivo</th><th>Conteúdo</th></tr>
+  <tr><td>1</td><td>similaridade-inicial-molhada.png</td><td>Heatmap da similaridade dos primeiros 5 s</td></tr>
+  <tr><td>2</td><td>similaridade-segmentos-resumo-molhada.png</td><td>Melhor correlação entre segmentos de 5 s por par de ensaios</td></tr>
+  <tr><td>3</td><td>sincronizacao-pico-lag-molhada.png</td><td>Heatmap dos lags do alinhamento pelo pico</td></tr>
+  <tr><td>4</td><td>sincronizacao-pico-correlacao-molhada.png</td><td>Heatmap das correlações máximas do alinhamento pelo pico</td></tr>
+  <tr><td>5</td><td>sincronizacao-pico-exemplo-molhada.png</td><td>Exemplo de alinhamento antes e depois</td></tr>
+</table>
+
+<div class="rodape">
+  Relatório gerado a partir dos dados da pasta medidas-molhadas.
+</div>
+
+</body>
+</html>

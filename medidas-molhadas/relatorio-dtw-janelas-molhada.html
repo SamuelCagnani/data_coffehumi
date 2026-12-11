@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatorio DTW em janelas - Pedra Molhada 360 kg</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Liberation Sans", Arial, sans-serif;
+    font-size: 10.5pt; line-height: 1.55; color: #222; margin: 0;
+  }
+  .cabecalho { border-bottom: 3px solid #0f4c5c; padding-bottom: 14px; margin-bottom: 22px; }
+  .cabecalho .tipo { font-size: 8.5pt; letter-spacing: 1.4px; text-transform: uppercase; color: #5f6b70; margin-bottom: 6px; }
+  h1 { font-size: 20pt; line-height: 1.2; color: #0f4c5c; margin: 0 0 8px 0; }
+  .subtitulo { font-size: 11pt; color: #4a555a; margin: 0 0 10px 0; }
+  .meta { font-size: 9pt; color: #6a7478; margin: 0; }
+  h2 { font-size: 14pt; color: #0f4c5c; margin: 26px 0 8px 0; border-left: 4px solid #0f4c5c; padding-left: 8px; }
+  h3 { font-size: 11.5pt; color: #0f4c5c; margin: 18px 0 6px 0; }
+  p { margin: 6px 0; text-align: justify; }
+  .caixa { background: #f2f6f7; border-left: 4px solid #0f4c5c; padding: 10px 14px; margin: 12px 0; border-radius: 3px; }
+  .formula { background: #f8f8f8; border: 1px solid #dcdcdc; padding: 10px 14px; font-family: monospace; font-size: 10pt; margin: 10px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 9.5pt; }
+  th, td { border: 1px solid #cfd8dc; padding: 6px 8px; text-align: center; }
+  th { background: #0f4c5c; color: white; }
+  tr:nth-child(even) td { background: #f7f9fa; }
+  .figura { margin: 18px 0; text-align: center; page-break-inside: avoid; }
+  .figura img { max-width: 100%; border: 1px solid #e0e0e0; }
+  .legenda { font-size: 9pt; color: #555; margin-top: 5px; text-align: justify; }
+  ul { margin: 6px 0 6px 20px; }
+  li { margin: 4px 0; text-align: justify; }
+  .rodape { margin-top: 30px; padding-top: 10px; border-top: 1px solid #dcdcdc; font-size: 8.5pt; color: #777; }
+</style>
+</head>
+<body>
+<div class="cabecalho">
+  <div class="tipo">Relatorio de analise de dados</div>
+  <h1>Similaridade por DTW em janelas deslizantes</h1>
+  <div class="subtitulo">Pedra Molhada 360 kg - comparacao entre duas repeticoes do ensaio</div>
+  <p class="meta">Par: 360kgPedraMolhada.csv x 360kgPedraMolhada(2).csv &nbsp;|&nbsp; Gerado em 02/12/2026 16:41</p>
+</div>
+
+<h2>1. Objetivo</h2>
+<p>
+Este relatorio mede o quanto duas repeticoes do mesmo ensaio de Pedra Molhada a 360 kg
+se parecem ao longo do tempo. Em vez da correlacao de Pearson ponto a ponto, usamos
+o <strong>DTW (Dynamic Time Warping)</strong>, que compara a <em>forma</em> das curvas
+mesmo quando uma delas esta levemente adiantada ou atrasada. A comparacao e feita em
+janelas deslizantes de <strong>3, 5, 7 e 10 segundos</strong>.
+</p>
+
+<h2>2. O que e o DTW?</h2>
+<p>
+Duas curvas podem representar o mesmo fenomeno fisico, mas com pequenos deslocamentos
+no tempo. A distancia euclidiana compara sempre o instante <em>t</em> da curva A com o
+mesmo instante <em>t</em> da curva B; se um evento ocorre 0,2 s antes em uma delas, a
+euclidiana "ve" uma grande diferenca, mesmo que as formas sejam iguais.
+</p>
+<p>
+O DTW resolve isso procurando o <strong>melhor alinhamento possivel</strong> entre as
+duas curvas, podendo esticar ou encolher o eixo do tempo. A distancia final e a raiz
+da soma das diferencas ao quadrado ao longo do caminho otimo:
+</p>
+<div class="formula">DTW(A, B) = sqrt( soma de (A[i] - B[j])^2 para cada par (i, j) do caminho otimo )</div>
+<p>
+Quanto <strong>menor</strong> a distancia, mais parecidas sao as curvas. Neste relatorio,
+para facilitar a leitura, convertemos a distancia em uma <strong>similaridade de 0 a 1</strong>,
+em que 1 significa curvas identicas e 0 significa curvas muito diferentes.
+</p>
+<div class="caixa">
+<strong>Em uma frase:</strong> o DTW compara o "desenho" das curvas, permitindo pequenos
+deslocamentos no tempo, enquanto a comparacao ponto a ponto e rigida.
+</div>
+
+<h2>3. Metodologia</h2>
+<ul>
+  <li><strong>Par analisado:</strong> 360kgPedraMolhada.csv x 360kgPedraMolhada(2).csv.</li>
+  <li><strong>Janelas:</strong> 3, 5, 7 e 10 s, deslizando com passo de 0.25 s.</li>
+  <li><strong>Pareamento:</strong> a janela de A que comeca em <em>t</em> e comparada com a
+      janela de B que tambem comeca em <em>t</em> (mesmo instante).</li>
+  <li><strong>Normalizacao:</strong> cada janela e padronizada (z-score), para comparar a
+      forma e nao o nivel absoluto de corrente.</li>
+  <li><strong>Duracao comum:</strong> 0 a 61.85 s (menor duracao entre os dois ensaios).</li>
+  <li><strong>Similaridade:</strong> <span class="formula" style="display:inline;padding:2px 6px;">sim = clip(1 - DTW / (2 * sqrt(n)), 0, 1)</span>,
+      em que <em>n</em> e o numero de amostras da janela.</li>
+</ul>
+
+<h2>4. Resultados</h2>
+<h3>4.1 Tabela resumo</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Janela</th><th>N de janelas</th><th>Similaridade media</th>
+      <th>Mediana</th><th>Minimo</th><th>Maximo</th><th>DTW medio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>3 s</td><td>236</td><td>0.684</td><td>0.678</td><td>0.316</td><td>0.973</td><td>4.939</td></tr>
+<tr><td>5 s</td><td>228</td><td>0.739</td><td>0.731</td><td>0.452</td><td>0.972</td><td>5.242</td></tr>
+<tr><td>7 s</td><td>220</td><td>0.772</td><td>0.772</td><td>0.479</td><td>0.971</td><td>5.424</td></tr>
+<tr><td>10 s</td><td>208</td><td>0.804</td><td>0.814</td><td>0.516</td><td>0.969</td><td>5.559</td></tr>
+  </tbody>
+</table>
+
+<div class="figura">
+  <img src="dtw-janelas-series-molhada.png" alt="Series completas e zoom no pico">
+  <div class="legenda">
+    <strong>Figura 1.</strong> Series completas de corrente dos dois ensaios e zoom na
+    regiao do pico. A faixa clara indica o trecho comum usado nas comparacoes.
+  </div>
+</div>
+
+<div class="figura">
+  <img src="dtw-janelas-timeline-molhada.png" alt="Similaridade ao longo do tempo por janela">
+  <div class="legenda">
+    <strong>Figura 2.</strong> Similaridade DTW ao longo do tempo para cada tamanho de
+    janela. Pontos verdes indicam trechos mais parecidos; pontos vermelhos, trechos mais
+    diferentes. A linha tracejada e a media do tamanho de janela correspondente.
+  </div>
+</div>
+
+<div class="figura">
+  <img src="dtw-janelas-resumo-molhada.png" alt="Resumo por tamanho de janela">
+  <div class="legenda">
+    <strong>Figura 3.</strong> Comparacao entre os tamanhos de janela. As barras mostram
+    a media e a mediana; os marcadores indicam os valores minimo e maximo observados.
+  </div>
+</div>
+
+<div class="figura">
+  <img src="dtw-janelas-mapa-molhada.png" alt="Mapa tempo x janela">
+  <div class="legenda">
+    <strong>Figura 4.</strong> Mapa de calor da similaridade em funcao do tempo (eixo x)
+    e do tamanho da janela (eixo y). Regioes verdes concentram os trechos em que as duas
+    repeticoes mais concordam.
+  </div>
+</div>
+
+<div class="figura">
+  <img src="dtw-janelas-exemplo-alinhamento-molhada.png" alt="Exemplos de alinhamento DTW">
+  <div class="legenda">
+    <strong>Figura 5.</strong> Exemplos didaticos com janelas de 5 s. A coluna da esquerda
+    mostra as curvas normalizadas antes do alinhamento; a da direita mostra a matriz de
+    custo e o caminho otimo escolhido pelo DTW. Em cima, o momento mais parecido; embaixo,
+    o mais diferente.
+  </div>
+</div>
+
+<h2>5. Leitura dos resultados</h2>
+<ul>
+  <li>A maior similaridade media ocorreu com a janela de
+      <strong>10 s</strong>
+      (media = 0.804).</li>
+  <li>A menor similaridade media ocorreu com a janela de
+      <strong>3 s</strong>
+      (media = 0.684).</li>
+  <li>Com janelas de 5 s, o trecho <strong>mais parecido</strong> comecou em
+      0.00 s (similaridade 0.972);
+      o <strong>menos parecido</strong>, em 44.75 s
+      (similaridade 0.452).</li>
+</ul>
+<p>
+De modo geral, janelas maiores tendem a suavizar diferencas pontuais, enquanto janelas
+menores destacam variacoes locais. A comparacao permite identificar em quais trechos do
+ensaio as duas repeticoes concordam mais e em quais ha maior divergencia.
+</p>
+
+<h2>6. Conclusao</h2>
+<p>
+A analise por DTW mostrou que as duas repeticoes de Pedra Molhada a 360 kg apresentam
+similaridade <strong>0.684 a 0.804</strong>
+(valores medios entre as janelas avaliadas). O uso de janelas deslizantes permite
+localizar no tempo os trechos de maior e menor concordancia, o que nao seria possivel
+com um unico coeficiente global. Os arquivos CSV gerados permitem reproduzir e auditar
+todos os calculos.
+</p>
+
+<div class="rodape">
+  Analise gerada automaticamente por <code>dtw-janelas.py</code>. Metodo: DTW sobre
+  janelas normalizadas, comparadas no mesmo instante. Similaridade = 1 - DTW/(2*sqrt(n)),
+  limitada ao intervalo [0, 1].
+</div>
+</body>
+</html>
