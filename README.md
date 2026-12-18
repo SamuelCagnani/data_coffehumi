@@ -61,7 +61,7 @@ Henderson & Pabis modificado) e técnicas de estimação de torque (EKF, MRAS, S
 | Último commit remoto | `db1fc00` — "dtw" (2026-10-23) |
 | Commit local anterior | `64e9418` — "issue 1" |
 | Manual do inversor | PDF **não versionado** no repositório |
-| Alterações não commitadas | PNGs modificados e scripts/figuras novos em `medidas-molhadas/` e `medidas-secas/` |
+| Alterações não commitadas | PNGs modificados e scripts/figuras novos em `medidas-pedras-molhadas/` e `medidas-pedras-secas/` |
 
 **Ação recomendada antes da reunião:** `git pull` para trazer o commit `dtw`
 (contém `dtw-comparacoes.py`, CSVs e figuras de DTW para seca e molhada).
@@ -97,8 +97,8 @@ Tempo,Corrente
 
 | Pasta | Condição | Pesos |
 |---|---|---|
-| `medidas-secas/` | Pedra seca | 0, 100, 200 kg (2–5 repetições) |
-| `medidas-molhadas/` | Pedra molhada | 220, 240, 260, 280, 320, 340, 360, 380 kg (2 repetições) |
+| `medidas-pedras-secas/` | Pedra seca | 0, 100, 200 kg (2–5 repetições) |
+| `medidas-pedras-molhadas/` | Pedra molhada | 220, 240, 260, 280, 320, 340, 360, 380 kg (2 repetições) |
 
 ### 3.2 Dados anteriores do inversor (pasta pai `DadosInversor/`)
 
@@ -113,7 +113,7 @@ Tempo,Corrente
 ## 4. O que já foi analisado
 
 ### 4.1 Séries temporais médias por peso
-Script: `medidas-molhadas/plot-series-temporais-media.py` (e equivalente em secas).
+Script: `scripts/series_temporais.py` (e equivalente em secas).
 
 - Alinha os ensaios em `t = 0`, interpola numa grade comum e calcula a média ponto
   a ponto por peso.
@@ -365,28 +365,40 @@ data_coffehumi/
 ├── requirements.txt                  (numpy, pandas, matplotlib, tslearn)
 ├── WEG-cfw500-manual-de-programacao-*.pdf
 │
-├── medidas-secas/
-│   ├── 0kg, 100kg, 200kg *.csv        corrente × tempo
-│   ├── plot-series-temporais-media.py
-│   ├── plot-diferencas-series.py
-│   ├── plot-comparativo-media-primeiro.py
-│   ├── plot-dtw-series.py
-│   └── *.png
+├── coffehumi/                        (núcleo reutilizável)
+│   ├── config.py                     (datasets, CLI, pastas de saída)
+│   ├── dados.py                      (leitura dos CSVs)
+│   ├── series.py                     (séries médias, janelas, distâncias)
+│   ├── dtw.py                        (DTW)
+│   ├── graficos.py                   (figuras e CSVs)
+│   └── analises/                     (análises migradas)
 │
-├── medidas-molhadas/
-│   ├── 220–380kg *.csv                corrente × tempo
-│   ├── plot-series-temporais-media.py
-│   ├── plot-diferencas-series.py
-│   ├── plot-comparativo-media-primeiro.py
-│   ├── plot-dtw-series.py
-│   └── *.png
+├── scripts/                          (CLI por análise)
+│   ├── series_temporais.py
+│   ├── diferencas.py
+│   ├── comparativo_media_primeiro.py
+│   ├── similaridade_inicial.py
+│   ├── dtw_comparacoes.py
+│   ├── dtw_series.py
+│   ├── dtw_janelas.py
+│   ├── pearson_janelas.py
+│   ├── pearson_janelas_estatisticas.py
+│   ├── pico_inicial.py
+│   ├── sincronizacao_pico.py
+│   └── similaridade_segmentos.py
 │
-└── dtw-estudos/                       (vazio no momento)
+├── medidas-pedras-secas/             (0, 100, 200 kg *.csv + legado)
+├── medidas-pedras-molhadas/          (220–380 kg *.csv + legado)
+├── medidas-grao-bico/                (dados novos de grão de bico)
+├── resultados/<dataset>/             (saídas padrão dos scripts)
+├── testes/                           (testes das análises)
+└── docs/                             (plano e documentação)
 ```
 
-Scripts adicionais do commit `dtw` (após `git pull`):
-`medidas-secas/dtw-comparacoes.py`, `medidas-molhadas/dtw-comparacoes.py` e
-respectivos CSVs/PNGs.
+Os dados são organizados por dataset (`pedra-seca`, `pedra-molhada`,
+`grao-bico`), configurados em `coffehumi/config.py`. Cada pasta de medidas guarda
+os `.csv` de corrente × tempo do seu experimento; `medidas-grao-bico/` está vazia
+até a chegada dos primeiros ensaios.
 
 ---
 
@@ -395,15 +407,20 @@ respectivos CSVs/PNGs.
 - Python 3 com `numpy`, `pandas`, `matplotlib` e `tslearn`.
 - Dependências fixadas em `requirements.txt`.
 - Os scripts usam backend `matplotlib` "Agg" (não abrem janela; apenas salvam PNG).
-- Cada script lê os `.csv` da própria pasta, então basta executá-lo de dentro da
-  pasta correspondente:
+- Os scripts CLI ficam em `scripts/` e recebem `--dataset`, `--saida` (padrão
+  `resultados/<dataset>`) e, nas análises de par único, `--par A B`:
 
 ```bash
 pip install -r requirements.txt
-python medidas-molhadas/plot-series-temporais-media.py
-python medidas-molhadas/plot-diferencas-series.py
-python medidas-molhadas/dtw-comparacoes.py   # requer tslearn
+python scripts/series_temporais.py --dataset pedra-molhada
+python scripts/diferencas.py --dataset pedra-seca
+python scripts/dtw_comparacoes.py --dataset pedra-molhada --saida resultados/pedra-molhada
+python scripts/dtw_series.py --dataset pedra-molhada --par 360kgPedraMolhada.csv 360kgPedraMolhada\(2\).csv
 ```
+
+- Datasets disponíveis: `pedra-seca`, `pedra-molhada` e `grao-bico`. As saídas
+  vão para `resultados/<dataset>/` por padrão, ou para o diretório indicado em
+  `--saida`.
 
 ---
 
