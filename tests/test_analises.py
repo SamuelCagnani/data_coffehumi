@@ -13,7 +13,10 @@ from coffehumi.analises import (
     dtw_series,
     inicializacao,
     pearson_janelas,
+    pico_inicial,
     series_temporais,
+    similaridade_segmentos,
+    sincronizacao,
 )
 
 
@@ -190,6 +193,82 @@ class TestAnalisesSimples(unittest.TestCase):
             ],
         )
         self.assertEqual(len(estatisticas), 2)
+
+    def test_pico_inicial_matrizes(self):
+        def criar_ensaio_pico(nome, peso, amplitude):
+            tempo = np.arange(0.0, 60.0 + 1e-9, series.PASSO_GRADE_S)
+            corrente = (
+                5.0
+                + amplitude * np.exp(-((tempo - 1.25) ** 2) / 0.02)
+                + 1.5 * np.exp(-((tempo - 20.0) ** 2) / 8.0)
+            )
+            return dados.Ensaio(Path(nome), nome, peso, tempo, corrente)
+
+        ensaios = [
+            criar_ensaio_pico("100kgA.csv", 100, 2.0),
+            criar_ensaio_pico("100kgB.csv", 100, 2.0),
+            criar_ensaio_pico("200kgC.csv", 200, 0.5),
+        ]
+        resultado = pico_inicial.calcular_matrizes(ensaios)
+        self.assertEqual(
+            set(resultado), {"recortes", "pares", "distancias", "similaridades"}
+        )
+        distancias = resultado["distancias"]
+        similaridades = resultado["similaridades"]
+        self.assertEqual(len(resultado["pares"]), 3)
+        np.testing.assert_allclose(np.diag(distancias), 0.0)
+        np.testing.assert_allclose(np.diag(similaridades), 1.0)
+        np.testing.assert_allclose(distancias, distancias.T)
+        np.testing.assert_allclose(similaridades, similaridades.T)
+        for recorte in resultado["recortes"]:
+            self.assertEqual(recorte["serie_normalizada"].size, 101)
+
+    def test_sincronizacao_pico_identicos(self):
+        ensaios = [
+            criar_ensaio("100kgA.csv", 100, deslocamento_s=-0.05),
+            criar_ensaio("100kgB.csv", 100, deslocamento_s=-0.05),
+        ]
+        resultado = sincronizacao.calcular_sincronizacao_pico(ensaios)
+        self.assertEqual(set(resultado), {"tabela", "lag", "corr"})
+        self.assertEqual(
+            list(resultado["tabela"].columns),
+            [
+                "ensaio_pico",
+                "peso_pico",
+                "ensaio_alvo",
+                "peso_alvo",
+                "t_pico_s",
+                "inicio_segmento_s",
+                "melhor_inicio_alvo_s",
+                "lag_s",
+                "correlacao",
+            ],
+        )
+        np.testing.assert_allclose(resultado["lag"], resultado["lag"].T)
+        np.testing.assert_allclose(resultado["lag"], 0.0)
+        np.testing.assert_allclose(np.diag(resultado["corr"]), 1.0)
+        np.testing.assert_allclose(resultado["corr"], 1.0, atol=1e-9)
+
+    def test_similaridade_segmentos_identicos(self):
+        ensaios = [
+            criar_ensaio("100kgA.csv", 100),
+            criar_ensaio("100kgB.csv", 100),
+            criar_ensaio("200kgA.csv", 200, deslocamento_s=5.0),
+        ]
+        resultado = similaridade_segmentos.calcular_similaridade_segmentos(ensaios)
+        self.assertEqual(set(resultado), {"tabela", "matriz_melhor", "detalhes"})
+        self.assertEqual(resultado["matriz_melhor"].shape, (3, 3))
+        self.assertEqual(len(resultado["detalhes"]), 3)
+        for detalhe in resultado["detalhes"]:
+            self.assertEqual(
+                set(detalhe),
+                {"nome_arquivo", "inicios_a", "inicios_b", "matriz"},
+            )
+        linha = resultado["tabela"].iloc[0]
+        self.assertAlmostEqual(linha["melhor_correlacao"], 1.0, places=6)
+        self.assertEqual(
+            similaridade_segmentos.nome_seguro("100kg (2).csv"), "100kg_2"
+        )
 
     def test_dtw_series_grao_bico(self):
         cfg_gb = config.obter_dataset("grao-bico")
