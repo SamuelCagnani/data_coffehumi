@@ -120,7 +120,7 @@ Script: `scripts/series_temporais.py` (e equivalente em secas).
 - Saída: `series-temporais-media-molhadas.png` / `series-temporais-media-secas.png`.
 
 ### 4.2 Diferenças ponto a ponto entre pesos
-Script: `plot-diferencas-series.py`.
+Script: `scripts/diferencas.py`.
 
 - Pasta seca: `100−vazio`, `200−vazio`, `200−100`.
 - Pasta molhada: diferenças entre pesos consecutivos.
@@ -391,7 +391,7 @@ data_coffehumi/
 ├── medidas-pedras-molhadas/          (220–380 kg *.csv + legado)
 ├── medidas-grao-bico/                (dados novos de grão de bico)
 ├── resultados/<dataset>/             (saídas padrão dos scripts)
-├── testes/                           (testes das análises)
+├── tests/                            (testes das análises)
 └── docs/                             (plano e documentação)
 ```
 
@@ -415,7 +415,8 @@ pip install -r requirements.txt
 python scripts/series_temporais.py --dataset pedra-molhada
 python scripts/diferencas.py --dataset pedra-seca
 python scripts/dtw_comparacoes.py --dataset pedra-molhada --saida resultados/pedra-molhada
-python scripts/dtw_series.py --dataset pedra-molhada --par 360kgPedraMolhada.csv 360kgPedraMolhada\(2\).csv
+python scripts/dtw_series.py --dataset pedra-molhada
+python scripts/dtw_janelas.py --dataset pedra-molhada --par 360kgPedraMolhada.csv "360kgPedraMolhada(2).csv"
 ```
 
 - Datasets disponíveis: `pedra-seca`, `pedra-molhada` e `grao-bico`. As saídas

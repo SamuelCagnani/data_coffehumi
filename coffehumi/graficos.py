@@ -11,10 +11,12 @@ import numpy as np
 DPI = 150
 
 
-def salvar_csv(tabela, caminho: Path, float_format: str = "%.6f") -> None:
+def salvar_csv(
+    tabela, caminho: Path, float_format: str = "%.6f", index: bool = False
+) -> None:
     caminho = Path(caminho)
     caminho.parent.mkdir(parents=True, exist_ok=True)
-    tabela.to_csv(caminho, index=False, float_format=float_format)
+    tabela.to_csv(caminho, index=index, float_format=float_format)
 
 
 def salvar_figura(fig, caminho: Path, bbox_inches=None) -> None:

@@ -28,6 +28,10 @@ def main() -> None:
 
     grade, medias, _ = medias_janela_comum(ensaios)
     pares = definir_pares(cfg, sorted(medias))
+    if not pares:
+        raise SystemExit(
+            f"Nenhum par de pesos para comparar em {cfg.id}: pesos={sorted(medias)}."
+        )
     diferencas = calcular_diferencas(medias, pares)
 
     n = len(pares)

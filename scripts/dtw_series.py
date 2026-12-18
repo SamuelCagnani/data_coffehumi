@@ -139,6 +139,10 @@ def main() -> None:
 
     resultado = calcular_dtw_series(cfg, medias, custo=CUSTO)
     pares = resultado["pares"]
+    if not pares:
+        raise SystemExit(
+            f"Nenhum par de pesos para comparar em {cfg.id}: pesos={sorted(medias)}."
+        )
     caminhos = resultado["caminhos"]
     distancias = resultado["distancias"]
 

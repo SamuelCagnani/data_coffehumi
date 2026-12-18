@@ -174,11 +174,15 @@ def main() -> None:
 
     salvar_csv(tabela_picos(recortes), arq_picos)
     salvar_csv(pares, arq_pares)
-    matriz_com_rotulos(resultado["distancias"], ensaios).to_csv(
-        arq_distancias, float_format="%.6f"
+    salvar_csv(
+        matriz_com_rotulos(resultado["distancias"], ensaios),
+        arq_distancias,
+        index=True,
     )
-    matriz_com_rotulos(resultado["similaridades"], ensaios).to_csv(
-        arq_similaridades, float_format="%.6f"
+    salvar_csv(
+        matriz_com_rotulos(resultado["similaridades"], ensaios),
+        arq_similaridades,
+        index=True,
     )
 
     similaridades = resultado["similaridades"]
