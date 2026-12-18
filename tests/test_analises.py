@@ -7,6 +7,7 @@ import numpy as np
 
 from coffehumi import config, dados, series
 from coffehumi.analises import (
+    comparativo_media_primeiro,
     diferencas,
     dtw_comparacoes,
     dtw_janelas,
@@ -35,6 +36,22 @@ class TestAnalisesSimples(unittest.TestCase):
         )
         self.assertEqual(r[100]["n"], 2)
         self.assertAlmostEqual(float(r[100]["grade"][-1]), 50.0, delta=series.PASSO_GRADE_S)
+
+    def test_comparativo_media_primeiro(self):
+        ensaio = dados.Ensaio(
+            Path("100kgA.csv"),
+            "100kgA.csv",
+            100,
+            np.array([0.0, 0.5, 1.0, 1.5]),
+            np.array([1.0, 3.0, 5.0, 7.0]),
+        )
+        tabela = comparativo_media_primeiro.agregar_por_segundo(ensaio)
+        self.assertEqual(list(tabela.columns), [
+            "segundo", "corrente_media", "corrente_primeiro"
+        ])
+        self.assertEqual(tabela["segundo"].tolist(), [0, 1])
+        self.assertEqual(tabela["corrente_media"].tolist(), [2.0, 6.0])
+        self.assertEqual(tabela["corrente_primeiro"].tolist(), [1.0, 5.0])
 
     def test_diferencas(self):
         cfg_seca = config.obter_dataset("pedra-seca")
